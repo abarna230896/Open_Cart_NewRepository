@@ -1,0 +1,406 @@
+{
+  "info": {
+    "_postman_id": "a64b73d8-834a-45d1-86d7-5cef829dbba9",
+    "name": "Opencart_API_collections",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52157027",
+    "_collection_link": "https://go.postman.co/collection/52157027-a64b73d8-834a-45d1-86d7-5cef829dbba9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create new token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Success message is response\", function (){\r",
+              "    pm.expect(pm.response.json().success).to.eql(\"Success: API session successfully started!\");\r",
+              "});\r",
+              "\r",
+              "var jsonData = pm.response.json();\r",
+              "pm.collectionVariables.set(\"api_token\", jsonData.api_token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "username",
+              "value": "abarna",
+              "type": "text",
+              "uuid": "59b8cf27-51f1-4d43-ba2a-991fc8cd23a5"
+            },
+            {
+              "key": "key",
+              "value": "WNGJekWmnEMYTLrCIytZLQjRIVeUivuA6gXLrhhNoIaVMMCdQshAo2kuyfri5uXHUazzcXVkZ66khcUqkcTdcE7y8KhjpvYWgjOTaomLJ1yxiVngrdinS5pxtrfR4FX43wIgSK2Hvn3dU43HNcY2VWZBhFMBpfbhZeh7mVOty1YPIyNxfT1HJjw8dcvCMsuRJWXUtHCpYMxvgNOO1Ml6lGgbpBpveCC601Fg5f88OkrptfxNVQfjwRwzoeiKJHd6",
+              "type": "text",
+              "uuid": "4fa92b8a-9f91-4cd0-b1a9-6b4ce4047adc"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url_cart}}api/login",
+          "host": [
+            "{{base_url_cart}}api"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add product to cart",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set(\"product_id\", \"40\");\r",
+              "pm.collectionVariables.set(\"quantity\", \"2\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response body contains success message\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"Success: You have modified your shopping cart!\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "in",
+              "value": "query",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{api_token}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "api_token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "product_id",
+              "value": "{{product_id}}",
+              "type": "text",
+              "uuid": "ace80eca-ad9b-4cdc-bc1b-46212a3b7c8f"
+            },
+            {
+              "key": "quantuty",
+              "value": "{{quantity}}",
+              "type": "text",
+              "uuid": "a87e2949-9bce-4ecf-af2f-902a89b98138"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url_cart}}api/cart/add",
+          "host": [
+            "{{base_url_cart}}api"
+          ],
+          "path": [
+            "cart",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cart Content",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Check if the response status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Check if the response body contains the correct product name\", function () {\r",
+              "    pm.expect(pm.response.json().products[0].name).to.eql(\"iPhone\");\r",
+              "});\r",
+              "var jsonData = pm.response.json();\r",
+              "pm.environment.set(\"cart_id_key\", jsonData.products[0].cart_id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "in",
+              "value": "query",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{api_token}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "api_token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "product_id",
+              "value": "{{product_id}}",
+              "type": "text",
+              "uuid": "40d44345-0230-4943-ab1f-96ab396cf57d"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url_cart}}api/cart/products",
+          "host": [
+            "{{base_url_cart}}api"
+          ],
+          "path": [
+            "cart",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Edit product quantity cart",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function (){\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "in",
+              "value": "query",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{api_token}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "api_token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "key",
+              "value": "{{cart_id_key}}",
+              "type": "text",
+              "uuid": "b6f23ae5-21ca-4fd2-9b6e-db431b345f96"
+            },
+            {
+              "key": "quantity",
+              "value": "5",
+              "type": "text",
+              "uuid": "81997a3e-09b4-471c-a3c2-fc85d5fdb31d"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url_cart}}api/cart/edit",
+          "host": [
+            "{{base_url_cart}}api"
+          ],
+          "path": [
+            "cart",
+            "edit"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Remove product from cart",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Cart item removed successfully\", function () {\r",
+              "    pm.expect(pm.response.json().success).to.eql(\"Success: You have modified your shopping cart!\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.collectionVariables.unset(\"product_id\");\r",
+              "pm.collectionVariables.unset(\"quantity\");\r",
+              "pm.environment.unset(\"cart_id_key\");\r",
+              "pm.collectionVariables.unset(\"api_token\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "in",
+              "value": "query",
+              "type": "string"
+            },
+            {
+              "key": "value",
+              "value": "{{api_token}}",
+              "type": "string"
+            },
+            {
+              "key": "key",
+              "value": "api_token",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "key",
+              "value": "{{cart_id_key}}",
+              "type": "text",
+              "uuid": "79748c32-d44a-4834-9237-cca56d63823b"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url_cart}}api/cart/remove",
+          "host": [
+            "{{base_url_cart}}api"
+          ],
+          "path": [
+            "cart",
+            "remove"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "ip",
+      "value": ""
+    },
+    {
+      "key": "base_url_cart",
+      "value": "http://192.168.29.212/opencart/upload/index.php?route="
+    }
+  ]
+}
